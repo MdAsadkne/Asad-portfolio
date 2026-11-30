@@ -1,0 +1,3 @@
+const root=document.querySelector("#products");
+fetch("http://localhost:4200/api/products").then(r=>r.json()).then(items=>{root.innerHTML=items.map(p=>`<article class="product"><div><strong>${p.name}</strong><br><small>${p.category}</small><br>Stock: <b>${p.stock} ${p.unit}</b></div><button data-id="${p.id}">Restock +10</button></article>`).join("")}).catch(()=>root.textContent="Start the Prakarti API to load catalogue.");
+root.addEventListener("click",async e=>{const id=e.target.dataset.id;if(!id)return;const r=await fetch(`http://localhost:4200/api/products/${id}/stock`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({change:10})});if(r.ok)location.reload();else alert("Could not update stock")});
