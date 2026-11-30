@@ -1,0 +1,2 @@
+# Distraction-Free Browser Extension
+Chrome Manifest V3 demo that displays a 20-second focus pause when returning to a browser tab. Load this folder from `chrome://extensions` with Developer mode enabled. It does not send browsing data anywhere. Restricted browser pages may block injected scripts.
