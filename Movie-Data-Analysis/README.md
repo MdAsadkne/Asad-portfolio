@@ -1,0 +1,2 @@
+# Movie Data Analysis
+Python/pandas analysis of movie metadata: release-year coverage, genre frequency, rating distribution and popular titles. Run `pip install -r requirements.txt` then `python analyze_movies.py --input movies.csv`. Replace the included tiny sample with your full CSV to analyze a larger dataset; the sample is not 9,827 records.
