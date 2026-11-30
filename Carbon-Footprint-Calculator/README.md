@@ -1,0 +1,2 @@
+# Carbon Footprint Calculator
+Streamlit app estimating approximate daily emissions from travel, electricity, and diet inputs. Run `pip install -r requirements.txt` then `streamlit run app.py`. Emission factors are simplified illustrative assumptions, not audited carbon accounting.
