@@ -1,0 +1,5 @@
+const express=require("express"),cors=require("cors");const app=express();app.use(cors());app.use(express.json());
+const products=[{id:1,name:"Ashwagandha Capsules",category:"Herbal Supplements",stock:120,unit:"bottle"},{id:2,name:"Triphala Powder",category:"Digestive Wellness",stock:85,unit:"pack"},{id:3,name:"Neem Oil",category:"Personal Care",stock:42,unit:"bottle"},{id:4,name:"Tulsi Drops",category:"Herbal Extracts",stock:60,unit:"bottle"}];
+app.get("/api/health",(_,r)=>r.json({status:"ok"}));app.get("/api/products",(_,r)=>r.json(products));
+app.patch("/api/products/:id/stock",(q,r)=>{const p=products.find(x=>x.id===Number(q.params.id)),change=Number(q.body?.change);if(!p)return r.status(404).json({error:"Product not found"});if(!Number.isInteger(change)||p.stock+change<0)return r.status(400).json({error:"Invalid stock adjustment"});p.stock+=change;r.json(p)});
+app.listen(process.env.PORT||4200,()=>console.log("Prakarti API on port 4200"));
