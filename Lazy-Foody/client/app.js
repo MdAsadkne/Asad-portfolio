@@ -1,0 +1,9 @@
+const API="http://localhost:4000";let menu=[],cart={};
+const fallback=[{id:1,name:"Veg Burger",price:79},{id:2,name:"Paneer Wrap",price:119},{id:3,name:"Masala Dosa",price:99},{id:4,name:"Cold Coffee",price:69}];
+const money=n=>"₹"+n;
+function drawMenu(){document.querySelector("#menu").innerHTML=menu.map(p=>`<article class="item"><h3>${p.name}</h3><p>${money(p.price)}</p><button data-add="${p.id}">Add</button></article>`).join("")}
+function drawCart(){document.querySelector("#cart").innerHTML=Object.entries(cart).map(([id,q])=>{let p=menu.find(x=>x.id===+id);return `<p>${p.name} × ${q} — ${money(p.price*q)}</p>`}).join("")||"Cart is empty"}
+document.querySelector("#menu").addEventListener("click",e=>{if(e.target.dataset.add){let id=e.target.dataset.add;cart[id]=(cart[id]||0)+1;drawCart()}});
+document.querySelector("#place").addEventListener("click",async()=>{let customer=document.querySelector("#customer").value.trim(),status=document.querySelector("#status");if(!customer||!Object.keys(cart).length){status.textContent="Enter your name and add food first.";return}
+try{let r=await fetch(API+"/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({customer,items:Object.entries(cart).map(([id,quantity])=>({id:+id,quantity}))})});let order=await r.json();if(!r.ok)throw Error(order.error);status.textContent=`Order #${order.id} received. Total: ${money(order.total)}`;cart={};drawCart()}catch{status.textContent="API unavailable. Start the server and retry."}});
+fetch(API+"/api/menu").then(r=>r.json()).then(data=>{menu=data;drawMenu()}).catch(()=>{menu=fallback;drawMenu()});menu=fallback;drawMenu();drawCart();
