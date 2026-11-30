@@ -1,0 +1,2 @@
+# Prakarti — Ayurvedic Medical Distribution
+Catalogue and stock-management API prototype for Ayurvedic products. Run `cd server && npm install && npm start` (port 4200), then open `client/index.html`. Includes product listing and validated stock adjustments. Data is in-memory and resets on restart; this is not a production medical supply system.
